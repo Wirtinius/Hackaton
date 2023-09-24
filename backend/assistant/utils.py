@@ -4,7 +4,7 @@ import openai
 from django.core.files.storage import FileSystemStorage
 
 
-openai.api_key = "removed"
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 
 
 def transcribe_audio(audio_file):    

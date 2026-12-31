@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.shortcuts import render
 
 from rest_framework.views import APIView
@@ -21,4 +22,8 @@ class GenerateView(APIView):
 
 
 def video(request):
-    return render(request, "WEB_UIKITS.html")
+    context = {
+        "zego_app_id": settings.ZEGO_APP_ID,
+        "zego_server_secret": settings.ZEGO_SERVER_SECRET,
+    }
+    return render(request, "WEB_UIKITS.html", context)

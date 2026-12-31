@@ -1,8 +1,13 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "removed"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "only-for-local-use")
+
+# Video calls: https://console.zegocloud.com
+ZEGO_APP_ID = int(os.environ.get("ZEGO_APP_ID", 0))
+ZEGO_SERVER_SECRET = os.environ.get("ZEGO_SERVER_SECRET", "")
 
 DEBUG = True
 
